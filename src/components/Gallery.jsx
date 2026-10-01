@@ -10,6 +10,12 @@ const tiles = [
   { key: 'gallery-6', alt: 'Classic French pedicure', category: 'nails', span: 'lg:col-span-4', height: 'h-[220px] lg:h-[340px]', from: 'from-[#332B1D]', to: 'to-[#11100F]' },
   { key: 'gallery-7', alt: 'Matching pink manicure and pedicure', category: 'nails', span: 'lg:col-span-4', height: 'h-[220px] lg:h-[340px]', from: 'from-[#3B3424]', to: 'to-[#11100F]' },
   { key: 'gallery-8', alt: 'Classic French pedicure, close up', category: 'nails', span: 'lg:col-span-4', height: 'h-[220px] lg:h-[340px]', from: 'from-[#2A2519]', to: 'to-[#11100F]' },
+  { key: 'gallery-10', alt: 'Classic French manicure', category: 'nails', span: 'lg:col-span-4', height: 'h-[220px] lg:h-[340px]', from: 'from-[#332B1D]', to: 'to-[#11100F]' },
+  { key: 'gallery-11', alt: 'French pedicure in sandals', category: 'nails', span: 'lg:col-span-4', height: 'h-[220px] lg:h-[340px]', from: 'from-[#3B3424]', to: 'to-[#11100F]' },
+  { key: 'gallery-12', alt: 'Lash extensions close up with floral styling', category: 'lashes', span: 'lg:col-span-4', height: 'h-[220px] lg:h-[340px]', from: 'from-[#2A2519]', to: 'to-[#11100F]' },
+  { key: 'gallery-13', alt: 'Dramatic lash extensions with rhinestone styling', category: 'lashes', span: 'lg:col-span-4', height: 'h-[220px] lg:h-[340px]', from: 'from-[#362F20]', to: 'to-[#11100F]' },
+  { key: 'gallery-14', alt: 'Full glam makeup look with florals', category: 'makeup', span: 'lg:col-span-4', height: 'h-[220px] lg:h-[340px]', from: 'from-[#302A1C]', to: 'to-[#11100F]' },
+  { key: 'gallery-15', alt: 'Bridal-style makeup with hijab', category: 'makeup', span: 'lg:col-span-4', height: 'h-[220px] lg:h-[340px]', from: 'from-[#332B1D]', to: 'to-[#11100F]' },
 ]
 
 const filters = [
