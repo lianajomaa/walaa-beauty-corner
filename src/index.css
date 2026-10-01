@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  /* Espresso + ivory, with gold and rose as the two accents — ivory is the
+     dominant surface (services, gallery, about, visit all read as light,
+     warm pages), while deep espresso is reserved for the nav, the hero
+     scrim, closing CTA bands and the footer, so the dark moments stay
+     deliberate rather than being the whole site. */
+  --color-ink: #211C1A;        /* Deep Espresso — dark sections: nav, hero, CTA bands, footer */
+  --color-ink-2: #2E2723;      /* slightly lighter espresso, for surfaces-on-dark */
+  --color-cream: #F7F3ED;      /* Warm Ivory — main page background + text-on-dark */
+  --color-sand: #C8A978;       /* Champagne Gold — buttons, icons, accents on dark sections */
+  --color-beige: #D8C7B5;      /* Champagne Beige — cards and secondary surfaces on light sections */
+  --color-beige-2: #EDE5DC;    /* a softer ivory wash, for sections that want light separation */
+  --color-rose: #B98F8D;       /* Muted Rose — secondary, feminine accent */
+  --color-muted: #5F5346;      /* Soft Taupe, deepened so it reads as real body text on ivory or beige */
+  --color-muted-dark: #A99686; /* the lighter, literal Soft Taupe — for secondary text on dark sections */
+  --color-gold-deep: #8A6A3D;  /* gold, deepened for eyebrow/label text directly on light sections */
+  --color-hairline: rgb(247 243 237 / 0.14); /* divider on dark sections */
+  --color-line: rgb(33 28 26 / 0.1);         /* divider on light sections */
+
+  /* A serif for display type (Cormorant Garamond) paired with a plain sans
+     for body/UI text (Manrope) — the editorial contrast is what makes the
+     site read as a luxury beauty brand rather than a template. The serif
+     is only ever used in sentence case, never all-caps, so it keeps its
+     delicacy instead of turning heavy and shouty. */
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  /* Manrope has no Arabic glyphs, so Arabic content needs its own
+     Arabic-capable sans — kept sans rather than forcing a serif match,
+     since a forced Arabic serif reads worse than a clean Arabic sans next
+     to a Latin serif. */
+  --font-arabic: "Noto Sans Arabic Variable", "Noto Sans Arabic", system-ui, sans-serif;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-kenburns: kenburns 24s ease-in-out infinite alternate;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-bob: bob 1.8s ease-in-out infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes kenburns {
+    from { transform: scale(1) translate3d(0, 0, 0); }
+    to { transform: scale(1.045) translate3d(-0.6%, -0.6%, 0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(5px); opacity: 1; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@utility display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+
+/* Default label — for the eyebrow text that sits directly on a light
+   (ivory/beige) section, which is most of the site now. */
+@utility label {
+  font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+  font-weight: 500; color: var(--color-gold-deep);
+}
+/* Same type treatment, but for the handful of spots where the label sits
+   on a dark surface instead (the nav, a caption card over a photo, a
+   closing CTA band) — the full-brightness gold reads much better there. */
+@utility label-on-dark {
+  font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+  font-weight: 500; color: var(--color-sand);
+}
+
+/* Arabic content block — its own font, generous line-height (Arabic script
+   needs more vertical room than Latin), and right-to-left handled via the
+   dir="rtl" attribute on the element this is applied to, not in CSS. */
+@utility arabic {
+  font-family: var(--font-arabic);
+  font-weight: 500;
+  line-height: 1.95;
+}
+
+/* Soft frosted dark panel — for cards that sit ON TOP of a photo or the
+   espresso nav, where a dark, semi-transparent surface is what makes text
+   legible over whatever's behind it. */
+@utility glass {
+  background-color: rgb(33 28 26 / 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgb(247 243 237 / 0.1);
+}
+
+/* The light-section equivalent of .glass — a solid champagne-beige card,
+   used wherever content needs its own surface on an ivory page rather
+   than sitting directly on the background. */
+@utility card {
+  background-color: var(--color-beige);
+  border: 1px solid rgb(33 28 26 / 0.06);
+}
+
+/* Film-grain texture over the whole site — breaks up flat black so it reads
+   as material rather than a void. Fixed + pointer-events:none so it never
+   interferes with layout or interaction. */
+@utility grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
