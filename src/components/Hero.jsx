@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { site } from '../data/site'
 import BookButton from './BookButton'
 import TiltPhoto from './TiltPhoto'
@@ -54,15 +55,15 @@ export default function Hero() {
 
           <div className={`mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:mt-6 ${step()}`}>
             <BookButton label="Book on WhatsApp" />
-            <a
-              href="#services"
+            <Link
+              to="/services"
               className="group inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-cream transition-colors duration-300 hover:text-sand"
             >
               See prices
               <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5">
                 →
               </span>
-            </a>
+            </Link>
           </div>
         </div>
       </div>
