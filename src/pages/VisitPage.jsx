@@ -31,14 +31,14 @@ export default function VisitPage() {
           <div className="relative overflow-hidden rounded-sm border border-line">
             <iframe
               title={`Map to ${site.name}, ${site.address}`}
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(site.address)}&z=15&output=embed`}
+             src="https://maps.google.com/maps?q=33.267395,35.2048225&z=16&output=embed"
               className="h-[280px] w-full grayscale contrast-[0.92] sepia-[0.08] lg:h-[380px]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
           <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`}
+            href="https://www.google.com/maps/search/?api=1&query=33.267395,35.2048225"
             target="_blank"
             rel="noopener noreferrer"
             className="group mt-4 inline-flex min-h-[46px] items-center gap-3 text-[11px] font-medium uppercase tracking-[0.18em] text-ink"

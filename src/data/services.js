@@ -31,9 +31,9 @@ export const serviceGroups = [
     id: 'packages',
     label: 'Packages',
     items: [
-      { name: 'Bridal Package', note: 'Manicure + pedicure + gel or polish', price: 20 },
-      { name: 'Package Two', note: 'Manicure + pedicure + extensions', price: 40 },
-      { name: 'Package Three', note: 'Manicure + pedicure', price: 30 },
+      { name: 'Bridal Package', note: 'Manicure + pedicure + gel or polish', price: 35 },
+      { name: 'Package Two', note: 'Manicure + pedicure + extensions', price: 50 },
+      { name: 'Package Three', note: 'Manicure + pedicure', price: 25 },
     ],
     footnote: 'Booked together, these come in under the individual prices.',
   },
