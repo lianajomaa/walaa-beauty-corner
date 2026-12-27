@@ -1,5 +1,7 @@
 # Walaa Beauty Corner: Salon Website
 
+[![CI](https://github.com/lianajomaa/walaa-beauty-corner/actions/workflows/ci.yml/badge.svg)](https://github.com/lianajomaa/walaa-beauty-corner/actions/workflows/ci.yml)
+
 Marketing website for **Walaa Beauty Corner**, a nails, lashes and makeup studio in Bitar Center, Tyre, Lebanon. It was delivered as a client project.
 
 **Live site:** https://walaa-beauty-corner.vercel.app

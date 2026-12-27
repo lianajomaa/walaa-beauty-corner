@@ -12,7 +12,7 @@ test('opens on Nails and shows its prices', () => {
   render(<Services />)
   expect(screen.getByRole('tab', { name: /nails/i })).toHaveAttribute('aria-selected', 'true')
   expect(screen.getByText('Nail Extensions')).toBeInTheDocument()
-  expect(screen.getByText('$35')).toBeInTheDocument()
+  expect(screen.getByText('$40–45')).toBeInTheDocument()
 })
 
 test('switching to Makeup shows the bridal price and hides nail services', async () => {
@@ -26,11 +26,12 @@ test('switching to Makeup shows the bridal price and hides nail services', async
   expect(screen.queryByText('Nail Extensions')).not.toBeInTheDocument()
 })
 
-test('every service has a price above zero', () => {
+test('every service has a price above zero (a number or a range like "25–30")', () => {
   serviceGroups.forEach((g) =>
     g.items.forEach((i) => {
-      expect(typeof i.price).toBe('number')
-      expect(i.price).toBeGreaterThan(0)
+      const [low, high = low] = String(i.price).split('–').map(Number)
+      expect(low).toBeGreaterThan(0)
+      expect(high).toBeGreaterThanOrEqual(low)
     }),
   )
 })
